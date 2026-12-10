@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Beyond the Feed</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Beyond the Feed.</h1>
+        <p>Your feed, your choice.</p>
+    </header>
+
+    <nav>
+
+        <button class="nav-button active"
+                data-page="discover-page">
+            Discover
+        </button>
+
+        <button class="nav-button"
+                data-page="interests-page">
+            My Interests
+        </button>
+
+        <button class="nav-button"
+                data-page="lab-page">
+            Feed Lab
+        </button>
+
+        <button class="nav-button"
+                data-page="saved-page">
+            Saved
+        </button>
+
+    </nav>
+
+    <main>
+
+        <section id="discover-page"
+                 class="page active-page">
+
+            <section class="intro">
+
+                <h2>Curiosity starts here.</h2>
+
+                <p>
+                    Explore beyond what you already know.
+                </p>
+
+            </section>
+
+
+            <section class="discovery-control">
+
+                <div class="balance-header">
+
+                    <h3>Your discovery balance</h3>
+
+                    <div class="balance-values">
+
+                        <span>
+                            Familiar:
+                            <strong id="familiar-value">70</strong>%
+                        </span>
+
+                        <span>
+                            Discovery:
+                            <strong id="discovery-value">30</strong>%
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <input type="range"
+                       id="discovery-slider"
+                       min="0"
+                       max="100"
+                       step="5"
+                       value="30"
+                       aria-label="Discovery percentage">
+
+                <div class="slider-labels">
+
+                    <span>More familiar</span>
+
+                    <span>Broader discovery</span>
+
+                </div>
+
+
+                <details class="control-mode">
+
+                    <summary>
+                        Recommendation settings
+                    </summary>
+
+                    <div class="mode-content">
+
+                        <label for="control-mode">
+                            Recommendation mode
+                        </label>
+
+                        <select id="control-mode">
+
+                            <option value="manual">
+                                Manual control
+                            </option>
+
+                            <option value="adaptive">
+                                Adaptive control
+                            </option>
+
+                        </select>
+
+                        <p class="control-description">
+
+                            Adaptive control temporarily increases
+                            exploration when recent exposure becomes
+                            concentrated in one category.
+
+                            You can switch it off at any time.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+                <p id="adaptive-status"
+                   aria-live="polite"></p>
+
+            </section>
+
+
+            <section class="feed">
+
+                <div class="feed-header">
+
+                    <h2>For you to discover</h2>
+
+                    <button id="refresh-feed"
+                            class="action-button">
+
+                        Refresh feed
+
+                    </button>
+
+                </div>
+
+                <p id="feed-summary"
+                   aria-live="polite"></p>
+
+                <div id="video-container"></div>
+
+            </section>
+
+        </section>
+
+
+        <section id="interests-page" class="page">
+
+            <section class="intro">
+
+                <h2>My Interests</h2>
+
+                <p>
+                    Understand how your interactions
+                    shape your recommendations.
+                </p>
+
+            </section>
+
+            <section class="interest-explanation">
+
+                <h3>Your evolving interests</h3>
+
+                <p>
+                    Your interest profile is estimated
+                    from your interactions. It may not
+                    fully represent your actual preferences.
+                </p>
+
+                <p>
+                    Pausing a category does not remove
+                    your previous interest history.
+                </p>
+
+            </section>
+
+            <div id="interest-container"></div>
+
+        </section>
+
+
+        <section id="lab-page" class="page">
+
+            <section class="intro">
+
+                <h2>Feed Lab</h2>
+
+                <p>
+                    Explore how different recommendation
+                    strategies shape your feed.
+                </p>
+
+            </section>
+
+            <section class="interest-explanation">
+
+                <h3>Comparing recommendation strategies</h3>
+
+                <p>
+                    The baseline model prioritises categories
+                    with higher interest scores.
+
+                    Beyond the Feed uses progressive
+                    exploration to balance familiar and
+                    discovery content.
+                </p>
+
+                <p>
+                    Both strategies use the same dataset,
+                    interest history and category cooldowns.
+                </p>
+
+                <button id="run-comparison"
+                        class="action-button">
+                    Run comparison
+                </button>
+
+                <p id="lab-message"
+                   aria-live="polite">
+                    Run a comparison to see the results.
+                </p>
+
+            </section>
+
+
+            <div class="lab-results-grid">
+
+                <section class="interest-card">
+
+                    <h3>Baseline Model</h3>
+
+                    <p>Interest-based ranking</p>
+
+                    <div id="baseline-results">
+
+                        <p>No results yet.</p>
+
+                    </div>
+
+                </section>
+
+
+                <section class="interest-card">
+
+                    <h3>Beyond the Feed</h3>
+
+                    <p>Progressive exploration</p>
+
+                    <div id="adaptive-results">
+
+                        <p>No results yet.</p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <section class="interest-card">
+
+                <h2>Category Distribution</h2>
+
+                <div class="chart-legend">
+
+                    <span class="legend-baseline">
+                        Baseline Model
+                    </span>
+
+                    <span class="legend-beyond">
+                        Beyond the Feed
+                    </span>
+
+                </div>
+
+                <div id="lab-distribution"></div>
+
+            </section>
+
+
+            <section class="interest-explanation">
+
+                <h3>Understanding the results</h3>
+
+                <p>
+                    Category coverage measures how many
+                    different categories appear in a feed.
+                </p>
+
+                <p>
+                    Highest category share measures the
+                    proportion of the feed occupied by
+                    its most common category.
+                </p>
+
+                <p>
+                    These metrics describe recommendation
+                    outputs rather than actual user satisfaction.
+
+                    Greater diversity does not necessarily
+                    mean a better user experience.
+                </p>
+
+            </section>
+
+        </section>
+
+
+        <!-- Saved page -->
+
+        <section id="saved-page" class="page">
+
+            <section class="intro">
+
+                <h2>Saved Videos</h2>
+
+                <p>
+                    Content you want to return to.
+                </p>
+
+            </section>
+
+            <div id="saved-container"></div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>Beyond the Feed</p>
+
+        <p>Designed for curiosity, not endless scrolling.</p>
+
+        <p>
+            Your interaction history is stored locally
+            in your browser.
+        </p>
+
+        <button id="reset-profile"
+                class="action-button">
+            Reset my profile
+        </button>
+
+    </footer>
+
+
+    <script src="data.js"></script>
+
+    <script src="recommendation.js"></script>
+
+    <script src="app.js"></script>
+
+    <script src="lab.js"></script>
+
+</body>
+
+</html>
